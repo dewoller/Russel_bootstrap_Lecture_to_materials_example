@@ -43,7 +43,25 @@ function initMobileMenu() {
     });
 }
 
+async function initSimulations() {
+    const { initSimulationA } = await import('./simulation-a.js');
+    initSimulationA();
+
+    const { initSimulationB } = await import('./simulation-b.js');
+    initSimulationB();
+
+    const { initSimulationC } = await import('./simulation-c.js');
+    initSimulationC();
+
+    const { initSimulationD } = await import('./simulation-d.js');
+    initSimulationD();
+
+    const { initQuiz } = await import('./quiz.js');
+    initQuiz();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initMobileMenu();
+    initSimulations();
 });
