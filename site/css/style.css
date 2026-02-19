@@ -110,6 +110,27 @@ section p {
     line-height: 1.8;
 }
 
+/* Diagrams */
+.diagram-container {
+    margin: 2rem auto;
+    max-width: 100%;
+    text-align: center;
+}
+
+.diagram {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.diagram-container figcaption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
 /* Hamburger (mobile) */
 #hamburger {
     position: fixed;
