@@ -26,81 +26,242 @@
         </ul>
     </nav>
     <main id="content">
+        <!-- Section 1: Introduction -->
         <section id="intro">
             <h2>Understanding Bootstrap Methods</h2>
-            <p>Content placeholder</p>
+            <div id="hero-animation"></div>
+            <p>Bootstrapping is a technique you will encounter more and more in research. At its heart, it is a better way of estimating confidence intervals. It takes a very different approach to calculating a confidence interval than the traditional method, and it has been shown through simulation studies to be more accurate.</p>
+
+            <blockquote class="callout">
+                <p>You're like the carpenter. You don't need to know the intricate electrical circuits inside your drill. You just need to know how to use your drill.</p>
+                <cite>Russell</cite>
+            </blockquote>
+
+            <p>The goal here is not to master the mathematics. It is to build a basic understanding of what bootstrapping does so you can decide whether to apply it, understand its advantages and limitations, and know what the output means when you see it in published research.</p>
+
+            <div class="concept-card">
+                <h3>What You Will Learn</h3>
+                <p>How confidence intervals are traditionally calculated, how bootstrapping calculates them differently, when bootstrapping is most useful, and how to run it in statistical software like SPSS.</p>
+            </div>
         </section>
+
+        <!-- Section 2: Confidence Intervals -->
         <section id="confidence-intervals">
             <h2>What is a Confidence Interval?</h2>
-            <p>Content placeholder</p>
+
+            <p>Before understanding bootstrapping, we need to be clear about what a <dfn>confidence interval</dfn> actually represents. There are common misconceptions about what a 95% CI means.</p>
+
+            <div class="concept-card">
+                <h3>What a 95% CI Does NOT Mean</h3>
+                <p>It does NOT mean there is a 95% chance the true population mean falls within this specific interval. It does NOT mean 95% of your data falls within this range. It does NOT mean the result is 95% accurate.</p>
+            </div>
+
+            <div class="concept-card">
+                <h3>What a 95% CI Actually Means</h3>
+                <p>If you repeated the same study many times and calculated a confidence interval each time, 95% of those intervals would contain the true population parameter, on average. It captures the <dfn>uncertainty</dfn> or sampling error involved in running an experiment.</p>
+            </div>
+
+            <p>You can calculate confidence intervals around all types of statistics: means, correlations, regression coefficients, and more. For simplicity, we will focus on confidence intervals around means, but the principles apply broadly.</p>
+
+            <p>The quality of your confidence interval depends entirely on the quality of your sample. In practice, you run one study, you collect one sample, and from that single sample you try to estimate what would happen if you could run the study many times.</p>
         </section>
+
+        <!-- Section 3: Traditional CI Method -->
         <section id="traditional-ci">
             <h2>Traditional CI Method</h2>
-            <p>Content placeholder</p>
+
+            <p>When you run a study and collect a sample, you get individual data points. Those data points have variation, which we measure as the <dfn>standard deviation</dfn> (SD). Standard deviation describes the spread within your single sample.</p>
+
             <figure class="diagram-container">
                 <img src="assets/bootstrap_01_traditional-ci-flow.svg"
                      alt="Flowchart showing traditional confidence interval calculation: Population to Sample to SD to SE to 95% CI"
                      class="diagram">
                 <figcaption>Traditional confidence interval calculation flow</figcaption>
             </figure>
-            <figure class="diagram-container">
-                <img src="assets/bootstrap_05_central-limit-theorem.svg"
-                     alt="Diagram illustrating the Central Limit Theorem: how sample means form a normal distribution"
-                     class="diagram">
-                <figcaption>The Central Limit Theorem in action</figcaption>
-            </figure>
-            <figure class="diagram-container">
-                <img src="assets/bootstrap_06_key-relationships.svg"
-                     alt="Diagram showing key relationships between population, sample, SD, SE, and confidence intervals"
-                     class="diagram">
-                <figcaption>Key statistical relationships</figcaption>
-            </figure>
+
+            <p>But what we actually need for a confidence interval is the <dfn>standard error</dfn> (SE). Standard error is the variation you would see in the means if you ran your study many times. Each study would give a slightly different mean, and the spread of those means is the standard error.</p>
+
             <figure class="diagram-container">
                 <img src="assets/bootstrap_07_sd-vs-se.svg"
                      alt="Comparison diagram showing the difference between Standard Deviation and Standard Error"
                      class="diagram">
                 <figcaption>Standard Deviation vs Standard Error</figcaption>
             </figure>
+
+            <p>The problem is that we rarely run multiple studies. We usually have just one. So we have to <em>estimate</em> the standard error using what we have: our sample's standard deviation and sample size.</p>
+
+            <div class="concept-card">
+                <h3>The Key Formula</h3>
+                <span class="formula">SE = SD / &radic;n</span>
+                <p>Standard error is the standard deviation divided by the square root of the sample size. Sample size is the critical factor: larger samples produce smaller standard errors, which produce narrower confidence intervals.</p>
+            </div>
+
+            <figure class="diagram-container">
+                <img src="assets/bootstrap_05_central-limit-theorem.svg"
+                     alt="Diagram illustrating the Central Limit Theorem: how sample means form a normal distribution"
+                     class="diagram">
+                <figcaption>The Central Limit Theorem in action</figcaption>
+            </figure>
+
+            <p>The 95% confidence interval is then calculated as:</p>
+            <span class="formula">CI = mean &plusmn; 1.96 &times; SE</span>
+
+            <p>We use the variation in our one sample to estimate what the variation across many hypothetical studies would look like, and from that estimate, we draw our confidence interval boundaries.</p>
+
+            <figure class="diagram-container">
+                <img src="assets/bootstrap_06_key-relationships.svg"
+                     alt="Diagram showing key relationships between population, sample, SD, SE, and confidence intervals"
+                     class="diagram">
+                <figcaption>Key statistical relationships</figcaption>
+            </figure>
         </section>
+
+        <!-- Section 4: The Bootstrap Idea -->
         <section id="bootstrap-idea">
             <h2>The Bootstrap Idea</h2>
-            <p>Content placeholder</p>
+
+            <p>The traditional method works, and it is well accepted. But it relies entirely on a mathematical formula to estimate what would happen across many studies. Brad Efron, in his 1979 PhD thesis, proposed a different approach: instead of <em>estimating</em> the variation, why not <em>simulate</em> it?</p>
+
+            <blockquote class="callout">
+                <p>When Efron first brought this to his mathematics supervisors, they said he was trying to do the impossible. So he called it "bootstrapping" after the idea of pulling yourself up by your own bootstraps.</p>
+                <cite>Russell</cite>
+            </blockquote>
+
             <figure class="diagram-container">
                 <img src="assets/bootstrap_02_bootstrap-method-flow.svg"
                      alt="Flowchart showing the bootstrap method: Original Sample to Resamples to Bootstrap Distribution to CI"
                      class="diagram">
                 <figcaption>The bootstrap method flow</figcaption>
             </figure>
-            <figure class="diagram-container">
-                <img src="assets/bootstrap_03_traditional-vs-bootstrap.svg"
-                     alt="Side-by-side comparison of traditional parametric approach versus bootstrap resampling approach"
-                     class="diagram">
-                <figcaption>Traditional vs Bootstrap approaches</figcaption>
-            </figure>
+
+            <div class="concept-card">
+                <h3>The Six Steps of Bootstrapping</h3>
+                <p>1) Start with your original sample. 2) Create a new sample of the same size using <dfn>sampling with replacement</dfn>. 3) Calculate the statistic (e.g., mean) from this resample. 4) Repeat thousands of times (10,000 to 30,000). 5) Plot all the resampled means to form the <dfn>bootstrap distribution</dfn>. 6) Draw the 95% confidence interval directly from the 2.5th and 97.5th percentiles of that distribution.</p>
+            </div>
+
             <figure class="diagram-container">
                 <img src="assets/bootstrap_04_sampling-with-replacement.svg"
                      alt="Illustration of sampling with replacement: how the same value can be picked multiple times"
                      class="diagram">
                 <figcaption>Sampling with replacement explained</figcaption>
             </figure>
+
+            <p>The key insight is <dfn>sampling with replacement</dfn>. You randomly pick a value from your sample, record it, put it back, and pick again. Because values can be selected more than once, each resample is unique. This uniqueness is what gives bootstrapping its power: it simulates the variation you would see across repeated experiments.</p>
+
+            <figure class="diagram-container">
+                <img src="assets/bootstrap_03_traditional-vs-bootstrap.svg"
+                     alt="Side-by-side comparison of traditional parametric approach versus bootstrap resampling approach"
+                     class="diagram">
+                <figcaption>Traditional vs Bootstrap approaches</figcaption>
+            </figure>
+
+            <div class="concept-card">
+                <h3>A Crucial Point</h3>
+                <p>More accurate does NOT mean lower p-values. There is a misconception that bootstrapping will tighten your results and push borderline findings to significance. That is not what happens. Bootstrapping gives a more accurate representation of your data. If your traditional method was underestimating a p-value, bootstrapping might actually give you a <em>higher</em> p-value. Accurate and significant are two different things.</p>
+            </div>
         </section>
+
+        <!-- Section 5: Interactive Simulation -->
         <section id="simulation">
             <h2>Interactive Bootstrap Simulation</h2>
-            <p>Content placeholder</p>
+            <p>Use the simulation below to see bootstrapping in action. Generate a dataset, then watch as each resample picks values with replacement, calculates a mean, and builds the bootstrap distribution. The resulting histogram shows where the confidence interval boundaries fall.</p>
+
+            <div id="sim-b" class="simulation-container">
+                <h3>Bootstrap Resampler</h3>
+                <p class="sim-description">Watch bootstrapping in action. Each resample picks values
+                from your data with replacement, calculates a mean, and plots it. The distribution
+                of thousands of these means gives you the bootstrap confidence interval.</p>
+                <div class="sim-controls">
+                    <button id="sim-b-resample" class="btn-primary">Resample!</button>
+                    <div class="sim-control-group">
+                        <label for="sim-b-speed">Speed:</label>
+                        <input type="range" id="sim-b-speed" min="1" max="4" value="2" step="1">
+                        <span id="sim-b-speed-label">10x</span>
+                    </div>
+                    <div class="sim-control-group">
+                        <label for="sim-b-count">Total resamples:</label>
+                        <select id="sim-b-count">
+                            <option value="100">100</option>
+                            <option value="1000" selected>1,000</option>
+                            <option value="10000">10,000</option>
+                            <option value="30000">30,000</option>
+                        </select>
+                    </div>
+                    <button id="sim-b-reset" class="btn-secondary">Reset</button>
+                </div>
+                <div id="sim-b-viz" class="sim-viz"></div>
+                <div id="sim-b-comparison" class="sim-comparison"></div>
+            </div>
         </section>
+
+        <!-- Section 6: When to Use Bootstrap -->
         <section id="when-to-use">
             <h2>When to Use Bootstrap</h2>
-            <p>Content placeholder</p>
+
+            <p>Bootstrapping is not something you <em>have</em> to use. If you calculate statistics the traditional way, nobody will question it. But there are situations where bootstrapping is particularly advantageous.</p>
+
+            <div class="concept-card">
+                <h3>Bootstrap Works Best When</h3>
+                <p>Your data is <strong>non-normal</strong> or skewed. Your sample size is <strong>small</strong>. Your data has <strong>outliers</strong> that might distort parametric estimates. You want confidence intervals around statistics where the traditional formula may not apply well.</p>
+            </div>
+
+            <p>The traditional CI formula assumes that the sampling distribution of the mean is normal (thanks to the Central Limit Theorem). When your data is heavily skewed, the traditional CI will be symmetric around the mean even though the actual uncertainty is asymmetric. Bootstrap CIs follow the shape of your actual data distribution.</p>
+
             <figure class="diagram-container">
                 <img src="assets/bootstrap_08_decision-framework.svg"
                      alt="Decision framework flowchart for when to use bootstrap methods versus traditional methods"
                      class="diagram">
                 <figcaption>When to use bootstrap: decision framework</figcaption>
             </figure>
+
+            <div id="sim-c" class="simulation-container">
+                <h3>Why Bootstrap Shines: Skewed Data</h3>
+                <p class="sim-description">Compare how traditional and bootstrap confidence intervals behave with normal vs skewed data. With normal data, both methods look similar. With skewed data, the bootstrap CI follows the actual distribution shape while the traditional CI stays symmetric.</p>
+                <div class="sim-controls">
+                    <button id="sim-c-normal" class="btn-primary">Normal Data</button>
+                    <button id="sim-c-skewed" class="btn-primary">Skewed Data</button>
+                </div>
+                <div id="sim-c-viz" class="sim-viz"></div>
+            </div>
+
+            <div id="sim-d" class="simulation-container">
+                <h3>Sample Size Explorer</h3>
+                <p class="sim-description">See how sample size affects both traditional and bootstrap confidence intervals. As n increases, both CIs narrow, but the relationship between them changes.</p>
+                <div class="sim-controls">
+                    <label for="sim-d-n">Sample size (n):</label>
+                    <input type="range" id="sim-d-n" min="5" max="200" value="20" step="5">
+                    <span id="sim-d-n-label">n = 20</span>
+                </div>
+                <div id="sim-d-viz" class="sim-viz"></div>
+            </div>
+
+            <div class="concept-card">
+                <h3>Practical Advice</h3>
+                <p>If you decide to use bootstrapping, use it consistently across all your analyses. Do not bootstrap some tests and not others, as this raises questions about whether you chose the method that gave the better result. Decide before you analyse.</p>
+            </div>
         </section>
+
+        <!-- Section 7: Myths vs Reality -->
         <section id="myths-reality">
             <h2>Myths vs Reality</h2>
-            <p>Content placeholder</p>
+
+            <p>Bootstrapping has developed some misconceptions as it has gained popularity. Here are the three most important ones to correct.</p>
+
+            <div class="concept-card">
+                <h3>Myth 1: Bootstrap Creates New Data</h3>
+                <p><strong>Reality:</strong> Bootstrap only resamples from your existing data. No new values are invented. Every number in every resample came from your original sample. It rearranges existing values in different combinations to simulate what variation might look like across repeated studies.</p>
+            </div>
+
+            <div class="concept-card">
+                <h3>Myth 2: Bootstrap Fixes Bad Samples</h3>
+                <p><strong>Reality:</strong> If your sample is biased or non-representative, bootstrapping cannot fix that. Your bootstrap result will only ever be as good as your original sample. A bad sample produces bad bootstrap estimates, just as it produces bad traditional estimates. Bootstrapping is a better <em>method</em>, not a better <em>sample</em>.</p>
+            </div>
+
+            <div class="concept-card">
+                <h3>Myth 3: More Resamples Always Means Better Results</h3>
+                <p><strong>Reality:</strong> Accuracy improves with the number of resamples, but it plateaus. Going from 1,000 to 10,000 resamples makes a meaningful difference. Going from 30,000 to 100,000 provides almost no additional benefit. The recommendation is to use at least 10,000 resamples, with 30,000 being a practical upper target.</p>
+            </div>
+
             <figure class="diagram-container">
                 <img src="assets/bootstrap_09_myths-vs-reality.svg"
                      alt="Three common myths about bootstrapping debunked with the reality of how it works"
@@ -108,45 +269,104 @@
                 <figcaption>Bootstrap myths vs reality</figcaption>
             </figure>
         </section>
+
+        <!-- Section 8: SPSS Walkthrough -->
         <section id="spss-walkthrough">
             <h2>SPSS Walkthrough</h2>
-            <p>Content placeholder</p>
+
+            <p>Running bootstrapping in SPSS (or Jamovi, JASP, or SAS) is straightforward. It is normally an add-on option that runs on top of your standard analysis.</p>
+
+            <div class="concept-card">
+                <h3>Step-by-Step in SPSS</h3>
+                <p><strong>1.</strong> Set up your analysis as usual (t-test, correlation, regression, etc.). <strong>2.</strong> Click the <strong>Bootstrap</strong> button in the dialog. <strong>3.</strong> Check "Perform bootstrapping." <strong>4.</strong> Set the number of samples to at least 10,000 (default is often 1,000, which is low). <strong>5.</strong> Set a <strong>seed</strong> value so you can reproduce your results. <strong>6.</strong> Choose <strong>Bias Corrected and Accelerated (BCa)</strong> as the method (not percentile). <strong>7.</strong> Set the confidence level to 95%. <strong>8.</strong> Click OK and compare results.</p>
+            </div>
+
             <figure class="diagram-container">
                 <img src="assets/bootstrap_10_spss-workflow.svg"
                      alt="Step-by-step SPSS workflow for running bootstrap analysis"
                      class="diagram">
                 <figcaption>SPSS bootstrap workflow</figcaption>
             </figure>
+
+            <div class="concept-card">
+                <h3>About the Seed</h3>
+                <p>Every time you run bootstrapping, the simulation generates unique results because the resampling is random. Setting a <strong>seed</strong> ensures you can reproduce the exact same result later. Use any number you can remember. If you rerun the analysis with the same seed, you get the same output.</p>
+            </div>
+
+            <div class="concept-card">
+                <h3>Interpreting the Output</h3>
+                <p>SPSS will show your standard result alongside the bootstrap result. The bootstrap output includes a confidence interval derived from the simulated distribution. If the bootstrap CI differs noticeably from the traditional CI, the bootstrap version is considered more trustworthy. Remember: the bootstrap result may show a <em>wider</em> or <em>narrower</em> CI than the traditional one. More accurate does not mean narrower.</p>
+            </div>
         </section>
+
+        <!-- Section 9: History & Context -->
         <section id="history">
             <h2>History &amp; Context</h2>
-            <p>Content placeholder</p>
+
+            <p>Bootstrapping was invented by <dfn>Bradley Efron</dfn> as part of his PhD thesis in 1979. His supervisors initially told him it was impossible, which inspired the name: "bootstrapping" comes from the phrase "pulling yourself up by your own bootstraps," meaning doing something that seems impossible.</p>
+
             <figure class="diagram-container">
                 <img src="assets/bootstrap_11_history-timeline.svg"
                      alt="Timeline of bootstrap method development from Efron 1979 to mainstream adoption"
                      class="diagram">
                 <figcaption>History of bootstrap methods</figcaption>
             </figure>
+
+            <p>Despite being invented in 1979, bootstrapping was not widely used until the 2010s. The reason is purely practical: it requires significant computing power. Running 30,000 resamples of a dataset was computationally expensive on 1980s and 1990s hardware. As computers became faster and statistical packages like SPSS, Jamovi, and JASP integrated bootstrapping as a simple menu option, adoption accelerated.</p>
+
+            <p>Efron was from New Zealand, and as a result, bootstrapping is taught in mathematics at the year 10 level in New Zealand, making it one of the few countries where students encounter it before university.</p>
+
             <figure class="diagram-container">
                 <img src="assets/bootstrap_12_accuracy-curve.svg"
                      alt="Graph showing how bootstrap accuracy improves with number of resamples"
                      class="diagram">
                 <figcaption>Bootstrap accuracy vs number of resamples</figcaption>
             </figure>
+
+            <p>The method has evolved since 1979. The original technique (percentile method) has been refined into the <dfn>Bias Corrected and Accelerated (BCa)</dfn> method, which corrects for certain biases in the percentile approach and is now the recommended standard.</p>
         </section>
+
+        <!-- Section 10: Assignment Guide -->
         <section id="assignment">
             <h2>Assignment Guide</h2>
-            <p>Content placeholder</p>
+
+            <p>The assignment has two data analysis questions. Here is what is expected for each.</p>
+
+            <div class="concept-card">
+                <h3>Question 1: Clinical Significance</h3>
+                <p>This question asks you to evaluate whether a finding is clinically significant, not just statistically significant. A result can be statistically significant (p &lt; .05) but have a trivially small effect in practice. Consider the effect size and what it means in real-world terms.</p>
+            </div>
+
+            <div class="concept-card">
+                <h3>Question 2: Power Calculation</h3>
+                <p>This question involves calculating statistical power. Power is the probability of detecting a true effect if one exists. You will need to consider your expected effect size, sample size, and alpha level to determine whether a study has sufficient power.</p>
+            </div>
+
             <figure class="diagram-container">
                 <img src="assets/bootstrap_13_assignment-structure.svg"
                      alt="Assignment structure showing Q1 clinical significance and Q2 power calculation components"
                      class="diagram">
                 <figcaption>Assignment structure overview</figcaption>
             </figure>
+
+            <div class="concept-card">
+                <h3>Practical Tips</h3>
+                <p>Use a two-tailed test unless you have a strong justification otherwise; in practice, even with a directional hypothesis, the conservative approach is preferred. If you decide to use bootstrapping in your analysis, talk to your supervisor first and be consistent across all your analyses.</p>
+            </div>
         </section>
+
+        <!-- Section 11: Knowledge Check -->
         <section id="quiz">
             <h2>Knowledge Check</h2>
-            <p>Content placeholder</p>
+            <p>Test your understanding of bootstrap methods with these questions drawn from the key concepts covered above.</p>
+            <div id="quiz-container" class="simulation-container">
+                <div id="quiz-progress" class="quiz-progress"></div>
+                <div id="quiz-question" class="quiz-question"></div>
+                <div id="quiz-options" class="quiz-options"></div>
+                <div id="quiz-feedback" class="quiz-feedback"></div>
+                <button id="quiz-next" class="btn-primary" style="display:none">Next Question</button>
+                <div id="quiz-results" class="quiz-results"></div>
+            </div>
         </section>
     </main>
     <script src="https://d3js.org/d3.v7.min.js"></script>
