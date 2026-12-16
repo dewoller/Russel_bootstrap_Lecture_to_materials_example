@@ -2,7 +2,7 @@
 
 An interactive single-page learning site that transforms Russell's bootstrapping lecture into a rich educational experience with live D3.js simulations.
 
-**Live site:** [https://dewoller.github.io/Russel_bootstrap_Lecture_to_materials_example/](https://dewoller.github.io/Russel_bootstrap_Lecture_to_materials_example/)
+**Live site:** [https://dewoller.github.io/bootstrap-methods-interactive/](https://dewoller.github.io/bootstrap-methods-interactive/)
 
 ## What's Inside
 
